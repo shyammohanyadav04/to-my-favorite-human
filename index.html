@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(180deg, #fce4ec 0%, #f8bbd0 100%);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden; /* Prevents scrollbars when button moves */
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 320px;
+            z-index: 10;
+        }
+
+        .emoji-header { font-size: 40px; margin-bottom: 10px; }
+        h1 { color: #d81b60; font-size: 24px; margin: 10px 0; }
+        h2 { font-size: 20px; color: #333; margin-bottom: 25px; }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        #yesBtn {
+            background-color: #e91e63;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #noBtn {
+            background-color: #eeeeee;
+            color: #757575;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 15px;
+            cursor: pointer;
+            position: relative; /* This changes to absolute in JS */
+            z-index: 20;
+        }
+
+        #status-text {
+            color: #ff4081;
+            font-size: 14px;
+            font-style: italic;
+            min-height: 20px;
+        }
+
+        /* Success Screen */
+        #success-screen { display: none; }
+        .cat-gif { width: 160px; margin: 20px 0; }
+        
+        .excited-text {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <div id="question-ui">
+            <div class="emoji-header">🥰💖</div>
+            <h1>Cheriee 💖</h1>
+            <h2>will you be my valentine?</h2>
+            
+            <div class="btn-container">
+                <button id="yesBtn" onclick="sayYes()">Yes ✨</button>
+                <button id="noBtn" onclick="moveNo()">No 🙈</button>
+            </div>
+            
+            <p id="status-text">Just say Yes already!</p>
+        </div>
+
+        <div id="success-screen">
+            <h1>Well...guess you're mine now💖💃</h1>
+            <p style="font-weight: bold; font-size: 18px;">I knew it 🤤💗</p>
+            <div style="font-size: 24px; font-weight: bold; color: #e91e63; margin: 10px 0;">Can't wait!!!</div>
+            <img class="cat-gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ3bmZqZzR3eHh3eHh3eHh3eHh3eHh3eHh3eHh3ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/MDJ9IbxxvDUQM/giphy.gif" alt="Happy Cat">
+            <p class="excited-text">I AM SOOO EXCITED!!!</p>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const statusText = document.getElementById('status-text');
+        
+        // The list of messages that cycle when No is clicked
+        const messages = [
+            "Haha nice try 😉",
+            "You can't escape cutu 🥰",
+            "Not happening 😂",
+            "Wrong button 😈",
+            "Just say Yes already!"
+        ];
+        
+        let messageIndex = 0;
+
+        function moveNo() {
+            // 1. Change the text
+            messageIndex = (messageIndex + 1) % messages.length;
+            statusText.innerText = messages[messageIndex];
+
+            // 2. Move the button to a random spot on the screen
+            // We subtract a bit so it doesn't go off the edge
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 50);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 50);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        function sayYes() {
+            document.getElementById('question-ui').style.display = 'none';
+            document.getElementById('success-screen').style.display = 'block';
+            document.body.style.background = "#f8bbd0"; 
+        }
+    </script>
+
+</body>
+</html>
